@@ -1,0 +1,19 @@
+Table: Patients
+
+Columns:
+PatientID INTEGER
+PatientName TEXT
+Region TEXT
+State TEXT
+City TEXT
+Age INTEGER
+Gender TEXT
+Ethnicity TEXT
+RegistrationDate TEXT
+TherapyArea TEXT
+DrugName TEXT
+InsuranceType TEXT
+InsurerName TEXT
+HCPID INTEGER
+HCPName TEXT
+"InfusionDate" TEXT

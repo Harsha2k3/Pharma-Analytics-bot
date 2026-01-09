@@ -1,0 +1,68 @@
+{
+  "dataset": "Patients",
+  "primary_key": "PatientID",
+
+  "columns": {
+    "PatientID": {
+      "type": "integer",
+      "usage": "distinct_patient"
+    },
+
+    "Age": {
+      "type": "integer"
+    },
+
+    "Gender": {
+      "type": "enum",
+      "allowed_values": ["M", "F", "Other"],
+      "mapping": {
+        "male": "M",
+        "female": "F"
+      }
+    },
+
+    "Ethnicity": {
+      "type": "text"
+    },
+
+    "Region": {
+      "type": "enum",
+      "allowed_values": ["Northeast", "South", "West", "Midwest"]
+    },
+
+    "DrugName": {
+      "type": "text"
+    },
+
+    "RegistrationDate": {
+      "type": "date",
+      "format": "DD-MM-YYYY",
+      "meaning": "registration"
+    },
+
+    "InfusionDate": {
+      "type": "date",
+      "format": "DD-MM-YYYY",
+      "meaning": "treatment"
+    }
+  },
+
+  "rules": {
+    "counting": {
+      "patients": "COUNT(DISTINCT PatientID)",
+      "infusions": "COUNT(*)"
+    },
+
+    "date_mapping": {
+      "registered": "RegistrationDate",
+      "registration": "RegistrationDate",
+      "took": "InfusionDate",
+      "received": "InfusionDate",
+      "treated": "InfusionDate",
+      "infusion": "InfusionDate"
+    },
+
+    "forbid_like_on_dates": true,
+    "year_filter_rule": "strftime('%Y', <column>) = 'YYYY'"
+  }
+}

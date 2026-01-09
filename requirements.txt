@@ -1,0 +1,6 @@
+streamlit
+pandas
+groq
+matplotlib
+plotly
+openai
